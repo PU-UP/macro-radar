@@ -8,11 +8,10 @@ window.MACRO = (function () {
   var MONTHS_9 = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月'];
   var MONTHS_10 = MONTHS_9.concat(['10月']);
   var MONTHS_11 = MONTHS_10.concat(['11月']);
-  var MONTHS_12 = MONTHS_11.concat(['12月']);
 
   return {
     meta: {
-      /* 戳记不等于全序列刷新；本轮新 vintage 是 11 月非农、12-04 外溢快照（美债/油价/美元/中间价），以及 12-01 发布的 11 月末 CFETS 指数 */
+      /* 戳记不等于全序列刷新。第 61 期 vintage 是 11 月非农 + 12-04 外溢快照；本文件另含其后校正：油价 12 月柱 + CFETS 11 月末 */
       builtAt: '2026-12-06',
       dataCutoff: '2026-12-06',
       stamp: '数据截至 2026-12-06'
@@ -175,7 +174,7 @@ window.MACRO = (function () {
 
       oil: {
         type: 'bar',
-        x: MONTHS_12,
+        x: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
         yMin: 40, yMax: 130,
         refLines: [{ value: 82, label: 'EIA 全年预测 82', tone: 'risk', anchor: 'start' }],
         series: [{
