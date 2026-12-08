@@ -11,10 +11,10 @@ window.MACRO = (function () {
 
   return {
     meta: {
-      /* 戳记不等于全序列刷新。第 61 期 vintage 是 11 月非农 + 12-04 外溢快照；本文件另含其后校正：油价 12 月柱 + CFETS 11 月末 */
-      builtAt: '2026-12-06',
-      dataCutoff: '2026-12-06',
-      stamp: '数据截至 2026-12-06'
+      /* 戳记不等于全序列刷新。第 61 期 vintage 是 11 月非农 + 12-04 外溢快照；本文件另含其后校正：油价 12 月柱 + CFETS 11 月末；本文件另含时间线到点增量：外汇局 12-07 公布的 11 月末外储 */
+      builtAt: '2026-12-08',
+      dataCutoff: '2026-12-08',
+      stamp: '数据截至 2026-12-08'
     },
 
     purpose: '中国主线观察台：理解当下状态、学习口径、标定长周期坐标、给出可证伪的决策条件；美国与全球只作外溢风向标。',
@@ -89,7 +89,7 @@ window.MACRO = (function () {
       { g: 'global', name: '现货黄金', value: '4021.21', unit: '美元/盎司', foot: '2026-10-29 收盘，跌 1.17%，三连涨后回落', src: '金十财经 2026-10-30', dir: 'down' },
       { g: 'global', name: '美元指数', value: '104.899', unit: '', foot: '2026-12-04 纽约汇市尾市收于 104.899，当天下跌 0.13%', src: '新华社 2026-12-05', dir: 'up' },
       { g: 'global', name: '美元兑人民币', value: '6.7050', unit: '', foot: '2026-12-04 CFETS 人民币兑美元中间价（非即期收盘、非离岸 CNH），较前一交易日（12-03 的 6.7052）调升 2 个基点', src: '中国外汇交易中心 / 中国人民银行 2026-12-04', dir: 'down' },
-      { g: 'global', name: '外储余额', value: '3.4052', unit: '万亿美元', foot: '2026-10-31 末 34052 亿美元，较 9 月末 +49 亿美元 / +0.14%', src: '国家外汇管理局 2026-11-07', dir: 'up' }
+      { g: 'global', name: '外储余额', value: '3.3841', unit: '万亿美元', foot: '2026-11-30 末 33841 亿美元，较 10 月末 −210 亿美元 / −0.62%', src: '国家外汇管理局 2026-12-07', dir: 'down' }
     ],
 
     /* ---------- 图表数据 ---------- */
@@ -766,6 +766,7 @@ window.MACRO = (function () {
       { d: '2026-12-01', t: 'CFETS 人民币汇率指数 11 月末收于 105.30（环比 +1.47%）', tag: '中国汇率', tone: 'cn', body: '中国外汇交易中心 2026-12-01 08:30 发布：CFETS RMB Index on 30 November 2026 closed at 105.30, gaining 1.47% from the end of last month。并列 BIS 篮子 113.08（+1.35%）、SDR 篮子 99.95（+1.11%），均为 30 November 2026。月度 CFETS 指数优先于日度中间价叙事。来源：https://www.chinamoney.org.cn/english/bmkidxrud/20261201/3458412.html' },
       { d: '2026-12-04', t: '美国 11 月非农就业 essentially unchanged（−6,000）', tag: '美国就业', tone: 'us', body: 'BLS Employment Situation（USDL-26-1747，08:30 ET）：非农就业 −6,000（官方「essentially unchanged」）；失业率 4.0%（changed little），失业人数 690 万。劳动力参与率 61.8%，就业人口比 59.3%。9 月由 +6.0 万修订至 +0.3 万，10 月由 +16.5 万修订至 +14.4 万，两月合计下修 7.8 万。平均时薪环比 +8 美分 / +0.2% 至 38.10 美元，同比 +3.0%；周工时 34.4 小时不变。前 12 个月平均月增 6.7 万。下次发布：2027-01-08（12 月就业形势）。来源：https://www.bls.gov/news.release/empsit.nr0.htm ；https://www.bls.gov/ces/news.htm' },
       { d: '2026-12-04', t: '外溢快照：美债 10Y 5.01%、布伦特 91.63、美元指数 104.899', tag: '外溢', tone: 'global', body: '美国财政部 Daily Treasury Par Yield Curve CSV：12/04/2026 的 10 Yr CMT 为 5.01（官方表两位小数；TextView 为 JS 表，核验以 CSV 为准）。新华社纽约 12 月 4 日电（页面 12-05）：ICE 2 月布伦特期货收于 91.63 美元/桶（−1.31 美元 / −1.41%），NYMEX 1 月 WTI 收于 83.15 美元/桶（−1.21 美元 / −1.43%）；此前 11-20 快照为 ICE 1 月 / NYMEX 12 月。美元指数纽约汇市尾市收于 104.899（当天下跌 0.13%；相对上一快照 103.808 仍为回升）。中国 10 年期国债仍为 2026-11-06 中债 1.5868%，本期不计算同一交易日利差。同日 CFETS 人民币兑美元中间价 6.7050，较前一交易日（12-03 的 6.7052）调升 2 个基点（日度中间价不作主叙事）。来源：https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv ；https://www.news.cn/world/20261205/8606f8bc28034761a83d24f4d920f984/c.html ；https://www.news.cn/world/20261205/b810c47c4d87434b8b13f4f7421b33df/c.html ；https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120408593373387/index.html' },
+      { d: '2026-12-07', t: '11 月末外汇储备 33841 亿美元', tag: '中国外储', tone: 'cn', body: '国家外汇管理局 2026-12-07 发布：截至 2026 年 11 月末，我国外汇储备规模为 33841 亿美元，较 10 月末下降 210 亿美元、降幅 0.62%。官方归因：美元指数上涨、全球主要金融资产价格涨跌互现，汇率折算和资产价格变化等因素综合作用。来源：https://www.safe.gov.cn/safe/2026/1207/28214.html' },
       { d: '2026-12-09', t: '美联储 12 月议息会议（12 月 8—9 日）', tag: '前瞻', tone: 'ink', body: '带 SEP 与点阵图。市场定价 12 月加息概率超过 90%。', future: true }
     ],
 
