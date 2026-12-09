@@ -11,10 +11,10 @@ window.MACRO = (function () {
 
   return {
     meta: {
-      /* 戳记不等于全序列刷新。第 61 期 vintage 是 11 月非农 + 12-04 外溢快照；本文件另含其后校正：油价 12 月柱 + CFETS 11 月末；本文件另含时间线到点增量：外汇局 12-07 公布的 11 月末外储 */
-      builtAt: '2026-12-08',
-      dataCutoff: '2026-12-08',
-      stamp: '数据截至 2026-12-08'
+      /* 戳记不等于全序列刷新。第 61 期 vintage 是 11 月非农 + 12-04 外溢快照；本文件另含其后校正：油价 12 月柱 + CFETS 11 月末；本文件另含时间线到点增量：外汇局 12-07 公布的 11 月末外储。本轮新 vintage 是统计局 12-09 公布的 11 月 CPI/PPI，以及时间线写入的海关 12-08 快讯（需求表未换精表） */
+      builtAt: '2026-12-09',
+      dataCutoff: '2026-12-09',
+      stamp: '数据截至 2026-12-09'
     },
 
     purpose: '中国主线观察台：理解当下状态、学习口径、标定长周期坐标、给出可证伪的决策条件；美国与全球只作外溢风向标。',
@@ -35,7 +35,7 @@ window.MACRO = (function () {
         state: '重新抬头',
         level: 4,
         tone: 'risk',
-        note: '10 月 CPI 同比 +0.7%、核心 CPI +0.8%、PPI +5.7%；外溢侧美国 10 月 CPI-U 季调环比 +0.4%、核心 +0.3%（全项与核心 12 个月变动未公布），10 月核心 PCE 同比 +3.3%、整体 +3.8%；美国三季度 GDP 二次估计 SAAR +4.3%（季环比折年率，不可与中国同比混比）。'
+        note: '11 月 CPI 同比 +0.6%、核心 CPI +0.8%、PPI +5.3%；外溢侧美国 10 月 CPI-U 季调环比 +0.4%、核心 +0.3%（全项与核心 12 个月变动未公布），10 月核心 PCE 同比 +3.3%、整体 +3.8%；美国三季度 GDP 二次估计 SAAR +4.3%（季环比折年率，不可与中国同比混比）。'
       },
       {
         id: 'policy',
@@ -58,9 +58,9 @@ window.MACRO = (function () {
     /* ---------- 核心读数 ---------- */
     kpis: [
       { g: 'cn', name: '前三季度 GDP 同比', value: '+4.6', unit: '%', foot: '三季度 +4.5%，较二季度回升 0.2pct', src: '国家统计局 2026-10-19', dir: 'up' },
-      { g: 'cn', name: '10 月 CPI 同比', value: '+0.7', unit: '%', foot: '环比持平', src: '国家统计局 2026-11-09', dir: 'down' },
-      { g: 'cn', name: '10 月核心 CPI 同比', value: '+0.8', unit: '%', foot: '较上月回落 0.2pct，环比持平', src: '国家统计局 2026-11-09', dir: 'down' },
-      { g: 'cn', name: '10 月 PPI 同比', value: '+5.7', unit: '%', foot: '环比 +0.7%；购进价格同比 +7.9%', src: '国家统计局 2026-11-09', dir: 'up' },
+      { g: 'cn', name: '11 月 CPI 同比', value: '+0.6', unit: '%', foot: '环比 −0.2%', src: '国家统计局 2026-12-09', dir: 'down' },
+      { g: 'cn', name: '11 月核心 CPI 同比', value: '+0.8', unit: '%', foot: '同比涨幅与上月相同；环比 −0.1%', src: '国家统计局 2026-12-09', dir: 'flat' },
+      { g: 'cn', name: '11 月 PPI 同比', value: '+5.3', unit: '%', foot: '环比 −0.3%；购进价格同比 +8.4%', src: '国家统计局 2026-12-09', dir: 'down' },
       { g: 'cn', name: '1—10 月规上工业利润', value: '+16.0', unit: '%', foot: '10 月单月 +20.1%，汽车制造 −26.0%', src: '国家统计局 2026-11-27', dir: 'up' },
       { g: 'cn', name: '11 月制造业 PMI', value: '49.4', unit: '', foot: '比上月 +0.1，仍低于荣枯线；生产 50.5%（+0.7）', src: '国家统计局 2026-11-30', dir: 'up' },
       { g: 'cn', name: '11 月非制造业 PMI', value: '49.7', unit: '', foot: '商务活动指数，与上月持平；综合 PMI 产出指数 50.0%（+0.3，升至临界点）', src: '国家统计局 2026-11-30', dir: 'flat' },
@@ -96,26 +96,26 @@ window.MACRO = (function () {
     charts: {
       cnPrices: {
         type: 'line',
-        x: MONTHS_10,
+        x: MONTHS_11,
         yMin: -2, yMax: 7,
         refLines: [{ value: 0, label: '0%', tone: 'cn' }],
         series: [
-          { name: 'PPI 同比', color: 'cn', data: [-1.4, -0.9, 0.5, 2.8, 3.9, 4.1, 3.5, 3.8, 5.0, 5.7], width: 2.6, fill: true },
-          { name: 'CPI 同比', color: 'ink', data: [0.2, 1.3, 1.0, 1.2, 1.2, 1.0, 0.5, 0.8, 0.9, 0.7], width: 2.4 },
-          { name: '核心 CPI 同比', color: 'us', data: [null, null, 1.1, 1.2, 1.1, 1.0, 0.9, 1.0, 1.0, 0.8], width: 2.2, dash: '5 4' }
+          { name: 'PPI 同比', color: 'cn', data: [-1.4, -0.9, 0.5, 2.8, 3.9, 4.1, 3.5, 3.8, 5.0, 5.7, 5.3], width: 2.6, fill: true },
+          { name: 'CPI 同比', color: 'ink', data: [0.2, 1.3, 1.0, 1.2, 1.2, 1.0, 0.5, 0.8, 0.9, 0.7, 0.6], width: 2.4 },
+          { name: '核心 CPI 同比', color: 'us', data: [null, null, 1.1, 1.2, 1.1, 1.0, 0.9, 1.0, 1.0, 0.8, 0.8], width: 2.2, dash: '5 4' }
         ],
         unit: '%'
       },
 
       scissors: {
         type: 'bar',
-        x: MONTHS_10,
+        x: MONTHS_11,
         yMin: -3, yMax: 6,
         refLines: [{ value: 0, label: '0', tone: 'ink', anchor: 'start' }],
         series: [{
           name: 'PPI − CPI',
           color: 'cn',
-          data: [-1.6, -2.2, -0.5, 1.6, 2.7, 3.1, 3.0, 3.0, 4.1, 5.0]
+          data: [-1.6, -2.2, -0.5, 1.6, 2.7, 3.1, 3.0, 3.0, 4.1, 5.0, 4.7]
         }],
         unit: '个百分点'
       },
@@ -244,20 +244,20 @@ window.MACRO = (function () {
         type: 'hbar',
         yMin: -6, yMax: 40,
         series: [{
-          name: '10 月 PPI 同比',
+          name: '11 月 PPI 同比',
           color: 'cn',
           data: [
-            { label: '煤炭开采和洗选业', value: 36.6 },
-            { label: '石油和天然气开采业', value: 35.0 },
-            { label: '石油煤炭及其他燃料加工', value: 29.9 },
-            { label: '有色金属冶炼和压延加工', value: 18.6 },
-            { label: '化学原料和化学制品', value: 16.4 },
-            { label: '计算机通信和其他电子', value: 5.9 },
-            { label: '汽车制造业', value: -1.8 },
-            { label: '非金属矿物制品业', value: -1.6 },
-            { label: '医药制造业', value: -3.2 },
-            { label: '电力热力生产和供应业', value: -3.8 },
-            { label: '酒饮料和精制茶制造业', value: -5.2 }
+            { label: '煤炭开采和洗选业', value: 29.9 },
+            { label: '石油和天然气开采业', value: 29.8 },
+            { label: '石油煤炭及其他燃料加工', value: 32.0 },
+            { label: '有色金属冶炼和压延加工', value: 13.7 },
+            { label: '化学原料和化学制品', value: 17.5 },
+            { label: '计算机通信和其他电子', value: 5.4 },
+            { label: '汽车制造业', value: -2.1 },
+            { label: '非金属矿物制品业', value: -0.8 },
+            { label: '医药制造业', value: -3.1 },
+            { label: '电力热力生产和供应业', value: -3.4 },
+            { label: '酒饮料和精制茶制造业', value: -5.1 }
           ]
         }],
         unit: '%'
@@ -337,9 +337,9 @@ window.MACRO = (function () {
           value: 0.7868,
           unit: ' 个百分点',
           formula: 'cn10y − coreCpiYoY = 1.5868 − 0.8',
-          note: '近似，非正式官方实际利率；cn10y 截至 2026-11-06，核心 CPI 截至 2026-10。并列 lpr1y − 核心 CPI = 2.20 个百分点（LPR 1 年期 3.00%，2026-11-20）',
-          coreCpiYoY: { value: 0.8, asOf: '2026-10', source: '国家统计局 2026-11-09' },
-          source: '中债国债收益率曲线 2026-11-06；国家统计局核心 CPI（2026-11-09 发布）；LPR 中国人民银行 2026-11-20'
+          note: '近似，非正式官方实际利率；cn10y 截至 2026-11-06，核心 CPI 截至 2026-11。并列 lpr1y − 核心 CPI = 2.20 个百分点（LPR 1 年期 3.00%，2026-11-20）',
+          coreCpiYoY: { value: 0.8, asOf: '2026-11', source: '国家统计局 2026-12-09' },
+          source: '中债国债收益率曲线 2026-11-06；国家统计局核心 CPI（2026-12-09 发布）；LPR 中国人民银行 2026-11-20'
         }
       },
       fiscal: {
@@ -767,6 +767,8 @@ window.MACRO = (function () {
       { d: '2026-12-04', t: '美国 11 月非农就业 essentially unchanged（−6,000）', tag: '美国就业', tone: 'us', body: 'BLS Employment Situation（USDL-26-1747，08:30 ET）：非农就业 −6,000（官方「essentially unchanged」）；失业率 4.0%（changed little），失业人数 690 万。劳动力参与率 61.8%，就业人口比 59.3%。9 月由 +6.0 万修订至 +0.3 万，10 月由 +16.5 万修订至 +14.4 万，两月合计下修 7.8 万。平均时薪环比 +8 美分 / +0.2% 至 38.10 美元，同比 +3.0%；周工时 34.4 小时不变。前 12 个月平均月增 6.7 万。下次发布：2027-01-08（12 月就业形势）。来源：https://www.bls.gov/news.release/empsit.nr0.htm ；https://www.bls.gov/ces/news.htm' },
       { d: '2026-12-04', t: '外溢快照：美债 10Y 5.01%、布伦特 91.63、美元指数 104.899', tag: '外溢', tone: 'global', body: '美国财政部 Daily Treasury Par Yield Curve CSV：12/04/2026 的 10 Yr CMT 为 5.01（官方表两位小数；TextView 为 JS 表，核验以 CSV 为准）。新华社纽约 12 月 4 日电（页面 12-05）：ICE 2 月布伦特期货收于 91.63 美元/桶（−1.31 美元 / −1.41%），NYMEX 1 月 WTI 收于 83.15 美元/桶（−1.21 美元 / −1.43%）；此前 11-20 快照为 ICE 1 月 / NYMEX 12 月。美元指数纽约汇市尾市收于 104.899（当天下跌 0.13%；相对上一快照 103.808 仍为回升）。中国 10 年期国债仍为 2026-11-06 中债 1.5868%，本期不计算同一交易日利差。同日 CFETS 人民币兑美元中间价 6.7050，较前一交易日（12-03 的 6.7052）调升 2 个基点（日度中间价不作主叙事）。来源：https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv ；https://www.news.cn/world/20261205/8606f8bc28034761a83d24f4d920f984/c.html ；https://www.news.cn/world/20261205/b810c47c4d87434b8b13f4f7421b33df/c.html ；https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2026120408593373387/index.html' },
       { d: '2026-12-07', t: '11 月末外汇储备 33841 亿美元', tag: '中国外储', tone: 'cn', body: '国家外汇管理局 2026-12-07 发布：截至 2026 年 11 月末，我国外汇储备规模为 33841 亿美元，较 10 月末下降 210 亿美元、降幅 0.62%。官方归因：美元指数上涨、全球主要金融资产价格涨跌互现，汇率折算和资产价格变化等因素综合作用。来源：https://www.safe.gov.cn/safe/2026/1207/28214.html' },
+      { d: '2026-12-08', t: '海关总署公布 11 月货物贸易：进出口同比 +27.8%', tag: '中国贸易', tone: 'cn', body: '海关总署 2026-12-08 发布。11 月货物贸易进出口 4.99 万亿元、同比 +27.8%，出口 2.89 万亿元、+23.4%，进口 2.1 万亿元、+34.3%。1—11 月进出口 49.8 万亿元、同比 +20.8%，出口 28.87 万亿元、+18.1%，进口 20.93 万亿元、+24.6%。1—11 月机电产品出口 18.74 万亿元、同比 +25.9%。海关英文统计精表 11 月尚未挂出，需求表仍为 10 月 / 1—10 月亿元精表，本条用快讯万亿元口径。来源：https://www.gov.cn/lianbo/202612/content_7088135.htm ；https://www.chinanews.com.cn/cj/2026/12-08/10744689.shtml ；https://www.chinanews.com.cn/aseaninfo/2026/12-08/10744779.shtml ；http://www.news.cn/20261208/d4e61b286e4c4aab93952d36fc51dbeb/c.html' },
+      { d: '2026-12-09', t: '中国 11 月 CPI +0.6%、PPI +5.3%', tag: '价格', tone: 'cn', body: '国家统计局 2026-12-09 09:30 发布：CPI 同比 +0.6%、环比 −0.2%；核心 CPI（不包括食品和能源）同比 +0.8%，涨幅与上月相同，环比 −0.1%。食品同比 −3.7%，其中鲜菜 −23.6%、下拉约 0.47 个百分点。PPI 同比 +5.3%、环比 −0.3%；生产资料同比 +6.8%（上拉约 5.35 个百分点），生活资料 −0.4%；购进价格同比 +8.4%。PPI − CPI 剪刀差收窄至 4.7 个百分点（作者计算；10 月为 5.0）。来源：https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html ；https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html' },
       { d: '2026-12-09', t: '美联储 12 月议息会议（12 月 8—9 日）', tag: '前瞻', tone: 'ink', body: '带 SEP 与点阵图。市场定价 12 月加息概率超过 90%。', future: true }
     ],
 
