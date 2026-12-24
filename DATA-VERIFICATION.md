@@ -2158,4 +2158,95 @@
 
 ---
 
+## 三十三、第 68 期增量核验（2026-12-24，时间线到点刷新：BEA 12-23 发布的 11 月 PCE 与三季度 GDP 三次估计）
+
+- **触发**：工作日「时间线到点刷新」。今日为周三（2026-12-24，UTC+8），不是周日周更。站内时间线没有 `future:true` /「前瞻」/「待发布」条目；但 BEA 已于 **2026-12-23 08:30 EST**（北京时间 12-23 21:30）同时发布 (A) Personal Income and Outlays, November 2026（BEA 26—57）；(B) GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026（BEA 26—56）。站内当前状态仍停在 11-25 的「10 月核心 PCE 同比 +3.3%」与「三季度 GDP 二次估计 SAAR +4.3%」。第 66、67 期核验文档都写明「BEA 11 月 PCE 与三季度 GDP 三次估计定于 2026-12-23，尚未发布，不写」，现在已发布。本轮只覆盖这两份新闻稿里出现的数字。origin/main 最新为 `e7904c5`（第 67 期，PR **#32**：12 月 LPR），`meta.dataCutoff` / `stamp` / `builtAt` = 2026-12-21，资源 `assets/data.js?v=72`。
+- **核验方式**：2026-12-24 打开 BEA 两条新闻稿 HTML 原文对照。数字以本次打开的官方原文为准。维护者预读数字与本次打开原文**一致**，无差异需改写。未用媒体稿补新闻稿没有的数字；未自行计算 7—10 月修订幅度。
+  1. 美国经济分析局（主源 A），Personal Income and Outlays, November 2026：https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026
+     EMBARGOED UNTIL RELEASE AT 8:30 a.m. EST, Wednesday, December 23, 2026。BEA **26—57**。
+     原文要点（按原文，不改位数、不四舍五入）：Personal income increased **$94.3 billion (0.3 percent at a monthly rate)** in November；Disposable personal income (DPI) increased **$85.6 billion (0.3 percent)**；PCE increased **$89.2 billion (0.4 percent)**；Personal saving was **$1.04 trillion**；personal saving rate **4.2 percent**；Real PCE increased **$57.6 billion (0.3 percent at a monthly rate)**。From the preceding month, the PCE price index for November increased **0.1 percent**. Excluding food and energy, the PCE price index increased **0.2 percent**. From the same month one year ago, the PCE price index for November increased **3.8 percent**. Excluding food and energy, the PCE price index increased **3.4 percent** from one year ago。表 October 行：Current-dollar personal income **0.8**；PCE price index **0.3**；PCE price index excluding food and energy **0.3**；Real PCE **−0.1**。Technical Notes：**Estimates have been updated for July through October.** Next release: **January 28, 2027**, at 8:30 a.m. EST Personal Income and Outlays, December 2026（页面将月份写成 “Decemember”，按同句标题理解为 December，不抄入站内错拼）。
+  2. 美国经济分析局（主源 B），GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026：https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd
+     EMBARGOED UNTIL RELEASE AT 8:30 a.m. EST, Wednesday, December 23, 2026。BEA **26—56**。
+     原文要点：Real GDP increased at an annual rate of **4.3 percent** in the third quarter of 2026；second quarter **2.2 percent**。**Real GDP increased at the same rate as in the second estimate.** Upward revisions to investment and exports were offset by a downward revision to consumer spending. Imports, which are a subtraction in the calculation of GDP, were revised down。表（SAAR，2026:Q2 → 2026:Q3）：Real GDP Advance **3.4** / Second **4.3** / Third **4.3**；Current-dollar GDP **5.6 / 6.2 / 6.3**；Real final sales to private domestic purchasers **4.9 / 5.8 / 5.5**（较上次估计下修 **0.3** 个百分点）；Real GDI Second **4.4** / Third **4.6**（上修 **0.2** 个百分点）；Average of real GDP and real GDI **4.4 / 4.4**（与此前相同）；Gross domestic purchases price index **3.0 / 2.7 / 2.8**（上修 **0.1**）；PCE price index **2.1 / 2.1 / 2.2**；PCE price index excluding food and energy **2.5 / 2.5 / 2.6**（二者均上修 **0.1**）。这些季度物价指数是 **SAAR**（从 2026:Q2 到 2026:Q3），不可与上面 11 月 PCE 的同比/环比混用。Profits from current production (corporate profits with inventory valuation and capital consumption adjustments) increased **$200.9 billion** in the third quarter, revised down **$5.2 billion**。Next release: **January 28, 2027**, at 8:30 a.m. EST GDP (Advance Estimate), 4th Quarter and Year 2026。硬规则：美国季度 GDP 必须标明 **SAAR（季环比折年率）**，不可与中国同比比快慢。
+- **结论**：**11 月 PCE 已纳入**：同比全项 **+3.8%**、核心 **+3.4%**；环比全项 **+0.1%**、核心 **+0.2%**。**三季度实际 GDP 三次估计已纳入**：SAAR **+4.3%**，与二次估计相同（初值 +3.4%；二季度 +2.2%）。季度 PCE 价格指数三次估计为 **+2.2% / 核心 +2.6%**（均上修 0.1），这是 SAAR，不是 11 月同比。**10-29、11-25 历史时间线条原文保留**（含 11-25 当时写的「个人收入环比 +0.7%」）。BEA 本次修订了 7—10 月估计，不自行计算修订幅度。**未改**中国主线、LPR、中债、外溢行情快照（美债/油价/美元指数/中间价仍为 12-18）、美国 CPI、非农、FOMC、欧央行、日银。国家统计局 12-24 09:30「流通领域重要生产资料市场价格变动情况」不是本站 KPI，不纳入。`dataCutoff` / `stamp` / `builtAt` = **2026-12-24**；资源 `data.js` `?v=73`。核验文档写清：`dataCutoff`=12-24 不等于所有序列都刷新到 12-24。只有 BEA 12-23 的 11 月 PCE 与三季度 GDP 三次估计是新 vintage。
+
+### 33.1 新增或更新数据（逐项来源）
+
+| 数据 | 数值 / 原文要点 | 来源与日期 |
+|------|----------------|-----------|
+| `meta.dataCutoff` / `stamp` | **2026-12-24** / **数据截至 2026-12-24** | 本轮写入边界。**只有 BEA 12-23 的 11 月 PCE 与三季度 GDP 三次估计是新 vintage**；第 67 期 12-21 LPR、第 66 期财政 / 日银 / 外溢快照与中债 10Y（12-18）不重写 |
+| `meta.builtAt` | **2026-12-24** | 本轮写入日 |
+| 11 月 PCE 价格指数同比 | 全项 **+3.8%**；除食品和能源（核心）**+3.4%** | (1)。From the same month one year ago |
+| 11 月 PCE 价格指数环比 | 全项 **+0.1%**（10 月 +0.3%）；核心 **+0.2%**（10 月 +0.3%） | (1)。From the preceding month |
+| 11 月个人收入 / DPI / PCE / 储蓄 | 个人收入 **+$94.3 billion（环比 0.3%）**；DPI **+$85.6 billion（0.3%）**；PCE **+$89.2 billion（0.4%）**；个人储蓄 **$1.04 trillion**；储蓄率 **4.2%** | (1)。时间线写入；未单开 KPI |
+| 11 月实际 PCE | 增加 **$57.6 billion（环比 +0.3%）**；10 月环比 **−0.1%** | (1)。时间线写入；未单开 KPI |
+| 10 月对照行（表内，不改写 11-25 历史条） | 名义个人收入环比 **0.8**；PCE 价格指数 **0.3**；核心 **0.3** | (1) 同表 October 行。11-25 时间线条当时写「个人收入环比 +0.7%」，**原文保留**。BEA 说明 7—10 月估计已修订，不自行计算修订幅度 |
+| 三季度实际 GDP 三次估计 | **SAAR +4.3%**；与二次估计相同；初值 **+3.4%**；二季度 **+2.2%** | (2)。季环比折年率，不可与中国同比混比 |
+| 三季度 GDP 相关表（初值 / 二次 / 三次） | Current-dollar GDP **5.6 / 6.2 / 6.3**；Real final sales to private domestic purchasers **4.9 / 5.8 / 5.5**（下修 0.3pct）；Real GDI **4.4 → 4.6**（上修 0.2pct）；Average of real GDP and real GDI **4.4**（与此前相同）；Gross domestic purchases price index **2.7 → 2.8**（上修 0.1） | (2)。时间线写入对私人国内购买者的实际最终销售 **+5.5%**、GDI、利润与名义 GDP。不单开 KPI |
+| 三季度 PCE 价格指数（SAAR，三次估计） | 全项 **2.1 → 2.2**；除食品和能源 **2.5 → 2.6**（均上修 0.1） | (2)。从 2026:Q2 到 2026:Q3 的 SAAR，**不是** 11 月同比 |
+| 当期生产利润 | 三季度增加 **$200.9 billion**（站内写 2009 亿美元），下修 **$5.2 billion**（52 亿美元） | (2)。含存货估价与资本消耗调整。写入时间线，不单开 KPI |
+| 下次发布 | **2027-01-28** 08:30 EST：12 月个人收入与支出；四季度 GDP 初值 | (1)(2) |
+| `gauges` `price.note` | 「10 月核心 PCE 同比 +3.3%、整体 +3.8%；美国三季度 GDP 二次估计 SAAR +4.3%」→「11 月核心 PCE 同比 +3.4%、整体 +3.8%；美国三季度 GDP 三次估计 SAAR +4.3%（与二次估计相同）」 | (1)(2)。须标 SAAR、不可与中国同比混比。不改其他 gauges |
+| KPI `11 月核心 PCE 同比`（原「10 月核心 PCE 同比」更名） | value **+3.4**；foot：环比 +0.2%；整体 PCE 同比 +3.8%、环比 +0.1%；src「美国经济分析局 2026-12-23」；dir **up**（同比由 3.3 升至 3.4） | (1) |
+| KPI `三季度 GDP（SAAR）` | value 仍 **+4.3**；foot：三次估计，与二次估计相同；季环比折年率。初值 +3.4%；二季度 +2.2%。不可与中国同比混比；src「美国经济分析局 BEA 2026-12-23」；dir 仍 **up** | (2) |
+| 其他 KPI | **不改** | 不更新油价 / 美债 / 美元指数 / 人民币中间价 / 中债 / 中国月度统计 / LPR / 美国 CPI / 非农 / FOMC / 欧央行 / 日银 |
+| `spillover.usCpiOrPce` | name「美国 11 月核心 PCE 同比」；value **+3.4**；asOf **2026-12-23**；source「美国经济分析局 BEA 2026-12-23」；`sourceUrl` 指向来源 A | (1)。channel：11 月 PCE 价格指数同比 +3.8%、环比 +0.1%，核心同比 +3.4%、环比 +0.2%；保留 12-10 公布的 11 月 CPI-U 季调环比 −0.1%、12 个月 +3.7%，核心环比 +0.2%、12 个月 +2.9% |
+| `spillover.usGrowthSaar` | value 仍 **+4.3**；asOf **2026-12-23**；source「美国经济分析局 BEA 2026-12-23」；`sourceUrl` 指向来源 B | (2)。channel：三次估计 SAAR +4.3%，与二次估计相同；季环比折年率，不可与中国 GDP 同比混比快慢 |
+| 时间线 **2026-10-29**、**2026-11-25** | **一字不改** | 初值 / 二次估计与当时 PCE 作为历史保留；11-25 的「个人收入环比 +0.7%」不改写 |
+| 时间线 **2026-12-23** | 新增一条（同日同时发布，合并）：美国三季度 GDP 三次估计 SAAR +4.3%，11 月核心 PCE 同比 +3.4% | 插在 2026-12-21 LPR 条之后。无 `future:true` |
+| 展望卡「美联储」第二条 | 「10 月核心 PCE 同比仍为 +3.3%」改为 12-23 的 11 月核心 PCE +3.4% / 整体 +3.8%，以及三次估计 SAAR +4.3%、与二次估计相同 | 口径分清：季度 GDP / 季度 PCE 价格指数为 SAAR，11 月 PCE 为同比/环比。仍写「本期不另推利率路径」 |
+| 资源 `?v=` | `data.js` 升至 **73** | `app.js` 保持 57（未改逻辑）；`styles.css` 保持 56 |
+
+### 33.2 本轮口径与表述调整
+
+| # | 调整 | 说明 |
+|---|------|------|
+| 1 | KPI / spillover 核心 PCE 由 10 月同比 +3.3% 改为 11 月同比 +3.4% | 环比 +0.2%；整体同比 +3.8%、环比 +0.1%。dir **up**（3.3 → 3.4） |
+| 2 | KPI / spillover 三季度 GDP 由二次估计改为三次估计 | value 仍 SAAR +4.3%，与二次估计相同；初值 +3.4%；二季度 +2.2%。须标 SAAR。不可与中国同比混比 |
+| 3 | 时间线新增 **2026-12-23** 合并条；保留 10-29 与 11-25 旧条 | 同日同时发布，不拆成两条。历史条当时表述不改写 |
+| 4 | 展望卡美联储段当前状态改为 11 月 PCE 与三次估计 | 口径分清季度 SAAR vs 11 月同比/环比。不另推利率路径 |
+| 5 | `index.html` hero-lede / 三条主线第二条 / methods 来源与口径；methods 时间线叙述补「12 月 23 日」段 | 戳记、description、页脚同步 2026-12-24。不改「第 48 期」。不改 10-29 / 11-25 历史段 |
+| 6 | `meta.builtAt` / `dataCutoff` / `stamp` **2026-12-24**；页眉戳记、页脚、`index.html` description 同步 | 戳记与 cutoff 一致。核验文档标明：不是所有序列都刷新到 12-24 |
+| 7 | 资源 `data.js` `?v=73` | 不改 `app.js` 逻辑、不改 schema、不碰 `reading-sample/`、不改 `styles.css` 的 `?v=` |
+
+### 33.3 原值 → 本期值（时效更新，不是纠错）
+
+| # | 位置 | 原值 | 本期值 | 性质 | 依据 |
+|---|------|------|--------|------|------|
+| 1 | KPI 核心 PCE | 「10 月核心 PCE 同比」**+3.3**（2026-11-25）；foot 环比 +0.3%；整体同比 +3.8%、环比 +0.3% | 「11 月核心 PCE 同比」**+3.4**（2026-12-23）；foot：环比 +0.2%；整体同比 +3.8%、环比 +0.1%。dir **up** | 时效更新 | (1) |
+| 2 | KPI 三季度 GDP（SAAR） | **+4.3**（二次估计，2026-11-25）；较初值上修 0.9pct | **+4.3**（三次估计，2026-12-23）；与二次估计相同；初值 +3.4%；二季度 +2.2% | 时效更新（vintage，数值未变） | (2) |
+| 3 | `spillover.usCpiOrPce` | 10 月核心 PCE +3.3，asOf 2026-11-25 | 11 月核心 PCE +3.4，asOf **2026-12-23**；`sourceUrl` 指向 11 月 PCE 新闻稿；保留 12-10 的 11 月 CPI 句 | 时效更新 | (1) |
+| 4 | `spillover.usGrowthSaar` | +4.3，asOf 2026-11-25；二次估计 | 仍 +4.3，asOf **2026-12-23**；三次估计，与二次估计相同；`sourceUrl` 指向三次估计新闻稿 | 时效更新（vintage） | (2) |
+| 5 | `gauges` `price.note` | 10 月核心 PCE +3.3%、整体 +3.8%；三季度 GDP 二次估计 SAAR +4.3% | 11 月核心 PCE +3.4%、整体 +3.8%；三季度 GDP 三次估计 SAAR +4.3%（与二次估计相同） | 时效更新 | (1)(2) |
+| 6 | 时间线 | 止于 12-21 LPR | 新增 **2026-12-23** 一条；10-29 与 11-25 旧条保留 | 时效更新 | (1)(2) |
+| 7 | 展望卡美联储段 | 10 月核心 PCE 同比仍为 +3.3% | 12-23 的 11 月核心 PCE +3.4% / 整体 +3.8%；三次估计 SAAR +4.3%，与二次估计相同 | 时效更新 | (1)(2) |
+| 8 | `index.html` hero / 三条主线 / methods | 二次估计 SAAR +4.3%；10 月核心 PCE +3.3%、整体 +3.8%（环比均为 +0.3%）；戳记 12-21 | 三次估计 SAAR +4.3%（与二次估计相同）；11 月核心 PCE +3.4%、整体 +3.8%（环比分别为 +0.2%、+0.1%）；methods 补 12-23 段；戳记 **2026-12-24** | 时效 + 口径 | (1)(2) |
+| 9 | `meta.dataCutoff` / `stamp` / `builtAt` | 均为 2026-12-21 | 均为 **2026-12-24** | 时效更新（戳记随写入日） | 本轮写入日 |
+| 10 | 资源 `data.js?v=` | 72 | **73** | 缓存穿透 | 本轮改 `data.js` |
+| 11 | 中国主线 / LPR / 中债 / 外溢行情 / 美国 CPI / 非农 / FOMC / 欧央行 / 日银 | 第 67 期快照 | **不变** | 本轮未覆盖 | 任务明确不更新 |
+
+### 33.4 口径注记
+
+1. **`dataCutoff` = 2026-12-24 不等于所有序列都刷新到 12-24。** 只有 BEA 12-23 的 11 月 PCE 与三季度 GDP 三次估计是新 vintage。第 67 期 12-21 LPR、第 66 期财政 / 日银 / 外溢快照与中债 10Y（12-18）等保持原快照。
+2. **11 月 PCE 是同比 / 环比，不是 SAAR。** 同比全项 +3.8%、核心 +3.4%；环比全项 +0.1%、核心 +0.2%。
+3. **三季度实际 GDP 三次估计是 SAAR（季环比折年率）。** +4.3%；与二次估计相同；初值 +3.4%；二季度 +2.2%。不可与中国 GDP 同比比快慢。
+4. **季度 PCE 价格指数三次估计为 +2.2% / 核心 +2.6%（均上修 0.1）。** 这是从 2026:Q2 到 2026:Q3 的 SAAR，**不是** 11 月同比。文案必须分清。
+5. **三次估计与二次估计相同。** 新闻稿原文 “increased at the same rate as in the second estimate”。投资与出口上修被消费下修抵消；进口下修。不把「未变」写成「上修」或「下修」。
+6. **10-29、11-25 时间线条保留当时表述。** 11-25 条写的「个人收入环比 +0.7%」是当时发布原文。本次 BEA 说明 7—10 月估计已修订，表中 10 月名义个人收入环比 0.8；如提及修订，只说 BEA 本次修订了 7—10 月，不自行计算修订幅度。
+7. **中美口径。** 主线仍是中国；美国 / 全球只作外溢。不引入中美对等对照。传导写对中国 PPI / 出口价格 / 机电出口订单，不写成美国专题。
+8. **权益锚 asOf 仍为 2026-10-30**，不改估值数字。
+9. **BEA 11 月 PCE 新闻稿将下次发布月份写成 “Decemember”。** 站内按同句标题写 December 2026，不抄入错拼。
+
+### 33.5 本轮未纳入 / 仍须注意的项
+
+1. **国家统计局 12-24 09:30「流通领域重要生产资料市场价格变动情况」**：不是本站 KPI，不纳入。
+2. **外溢行情快照**：美债 / 油价 / 美元指数 / 人民币中间价仍为 **12-18**，不刷新。
+3. **中国主线数据、LPR、中债**：不改。12 月 LPR 保持第 67 期。
+4. **美国 CPI、非农、FOMC、欧央行、日银**：不改。
+5. **Current-dollar GDP / Real GDI / Gross domestic purchases price index 等表内修订**：已在核验表与时间线登记原文，不单开 KPI。
+6. **`docs/DATA-SCHEMA.md` / `reading-sample/` / `app.js` 逻辑 / `styles.css`**：**未触碰**。不改「第 48 期」。
+7. **第 66 / 67 期已写入的中国主线统计、LPR、财政、日银、外溢快照数字**：除本轮明确替换的 PCE / GDP 当前状态外，不改。
+
+---
+
 *本文件为站点数据核验的工作记录，公开数据整理与观点转述不构成任何投资建议。*
